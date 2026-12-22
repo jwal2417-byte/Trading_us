@@ -1,0 +1,487 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Bricolage";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+
+/* Registered so the ambient palette can cross-fade when your state changes. */
+@property --a1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff9f1c;
+}
+@property --a2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8b5cf6;
+}
+@property --a3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #06b6d4;
+}
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #faf5ef;
+  --surface: rgb(255 255 255 / 0.68);
+  --surface-solid: #fffdfb;
+  --surface-2: rgb(46 22 78 / 0.06);
+  --line: rgb(46 22 78 / 0.1);
+  --ink: #1b1226;
+  --muted: #6a6077;
+  --accent: #ffa41b;
+  --accent-strong: #a84d00;
+  --accent-ink: #231300;
+  --accent-soft: rgb(255 164 27 / 0.18);
+  --good: #047857;
+  --bad: #d1134a;
+  --bad-soft: rgb(225 29 72 / 0.1);
+  --violet: #6d28d9;
+  --pink: #c2185b;
+  --cyan: #0e7490;
+  --g1: #e86a00;
+  --g2: #e11d6f;
+  --g3: #7c3aed;
+  --highlight: rgb(255 255 255 / 0.85);
+  --shadow: 0 18px 48px -24px rgb(72 32 110 / 0.28);
+  --aurora-opacity: 0.34;
+  --grain-opacity: 0.22;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #08060f;
+  --surface: rgb(255 255 255 / 0.052);
+  --surface-solid: #141020;
+  --surface-2: rgb(255 255 255 / 0.08);
+  --line: rgb(255 255 255 / 0.1);
+  --ink: #f7f4fd;
+  --muted: #aaa2bb;
+  --accent: #ffb020;
+  --accent-strong: #ffc65c;
+  --accent-ink: #201200;
+  --accent-soft: rgb(255 176 32 / 0.16);
+  --good: #2ff0a8;
+  --bad: #ff5d7e;
+  --bad-soft: rgb(255 93 126 / 0.14);
+  --violet: #b39dff;
+  --pink: #ff6cb0;
+  --cyan: #45e3ff;
+  --g1: #ffc24b;
+  --g2: #ff6a9a;
+  --g3: #b89cff;
+  --highlight: rgb(255 255 255 / 0.1);
+  --shadow: 0 24px 60px -28px rgb(0 0 0 / 0.85);
+  --aurora-opacity: 0.5;
+  --grain-opacity: 0.16;
+  color-scheme: dark;
+}
+
+/* The whole app's atmosphere follows your state. */
+:root {
+  --a1: #ff9f1c;
+  --a2: #8b5cf6;
+  --a3: #06b6d4;
+  transition:
+    --a1 1.4s ease,
+    --a2 1.4s ease,
+    --a3 1.4s ease;
+}
+:root[data-vibe="locked"] {
+  --a1: #ffc93c;
+  --a2: #10e39a;
+  --a3: #38bdf8;
+}
+:root[data-vibe="heated"] {
+  --a1: #ff6a13;
+  --a2: #ff1f70;
+  --a3: #ffc400;
+}
+:root[data-vibe="stop"] {
+  --a1: #ff1f4b;
+  --a2: #c1003a;
+  --a3: #ff6a3d;
+}
+:root[data-vibe="cooling"] {
+  --a1: #22d3ee;
+  --a2: #6366f1;
+  --a3: #2dd4a7;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-violet: var(--violet);
+  --color-pink: var(--pink);
+  --color-cyan: var(--cyan);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument", "Iowan Old Style", Georgia, serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    background: var(--bg);
+  }
+  body {
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  select option {
+    background: var(--surface-solid);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Liquid-glass surface */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow:
+      var(--shadow),
+      inset 0 1px 0 var(--highlight);
+    /* Unprefixed only: the build adds -webkit- where needed (writing both drops this one). */
+    backdrop-filter: blur(24px) saturate(170%);
+  }
+  /* Slowly rotating gradient rim */
+  .rim {
+    position: relative;
+  }
+  .rim::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle), var(--a1), transparent 25%, var(--a2) 50%, transparent 70%, var(--a3) 85%, var(--a1));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: rim-spin 7s linear infinite;
+  }
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--g1), var(--g2) 55%, var(--g3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* room for italic overhang */
+    padding-right: 0.08em;
+    margin-right: -0.04em;
+  }
+  .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .btn-glow {
+    background-image: linear-gradient(115deg, #ffd76b 0%, #ffab1f 34%, #ff7a45 66%, #ff5c93 100%);
+    background-size: 180% 100%;
+    color: #210f00;
+    box-shadow:
+      0 10px 34px -10px rgb(255 122 40 / 0.75),
+      inset 0 1px 0 rgb(255 255 255 / 0.55);
+    transition:
+      background-position 0.5s ease,
+      transform 0.15s ease;
+  }
+  .btn-glow:hover {
+    background-position: 100% 0;
+  }
+  .hazard {
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(0 0 0 / 0.16) 14px 28px);
+    background-size: 39.6px 39.6px;
+    animation: hazard 1.6s linear infinite;
+  }
+  .skeleton-shine {
+    background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    background-size: 250% 100%;
+    animation: shine 2.6s ease-in-out infinite;
+  }
+}
+
+/* Film grain keeps large gradients from looking flat. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--bg);
+}
+.aurora i {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  opacity: var(--aurora-opacity);
+  will-change: transform;
+}
+.aurora i:nth-child(1) {
+  width: 90vmax;
+  height: 90vmax;
+  left: -45vmax;
+  top: -48vmax;
+  background: radial-gradient(closest-side, var(--a1), transparent);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(2) {
+  width: 85vmax;
+  height: 85vmax;
+  right: -46vmax;
+  top: -20vmax;
+  background: radial-gradient(closest-side, var(--a2), transparent);
+  animation: drift-b 27s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(3) {
+  width: 80vmax;
+  height: 80vmax;
+  left: -20vmax;
+  bottom: -52vmax;
+  background: radial-gradient(closest-side, var(--a3), transparent);
+  animation: drift-c 31s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(14vmax, 10vmax, 0) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-12vmax, 16vmax, 0) scale(0.9);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(22vmax, -8vmax, 0) scale(1.15);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 0.25rem));
+  }
+}
+@keyframes rim-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes hazard {
+  to {
+    background-position: 39.6px 0;
+  }
+}
+@keyframes shine {
+  0% {
+    background-position: 160% 0;
+  }
+  60%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(22px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6) rotate(-6deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06) rotate(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes flip-in {
+  from {
+    transform: perspective(900px) rotateY(-95deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(900px) rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 65ms);
+}
+.animate-pop {
+  animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-flip {
+  animation: flip-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-ping-soft {
+  animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.animate-nudge {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.9rem);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::view-transition-old(root) {
+  animation: 0.18s ease both fade-out;
+}
+::view-transition-new(root) {
+  animation: 0.32s cubic-bezier(0.16, 1, 0.3, 1) both fade-in;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

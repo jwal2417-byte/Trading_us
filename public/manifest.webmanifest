@@ -1,0 +1,23 @@
+{
+  "name": "R Protocol",
+  "short_name": "R Protocol",
+  "description": "Trade your rules, not your mood. An offline trading discipline journal.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08060f",
+  "theme_color": "#08060f",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "The Gate", "url": "./?action=gate" },
+    { "name": "Breathe", "url": "./?action=breathe" },
+    { "name": "Rehearse rules", "url": "./?action=rehearse" },
+    { "name": "Log a trade", "url": "./?action=log" }
+  ]
+}
